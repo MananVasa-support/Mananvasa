@@ -1076,26 +1076,74 @@
             btnText.textContent = 'SUBMITTING...';
             btnSpinner.style.display = 'block';
 
-            setTimeout(() => {
-                const fullName = form.querySelector('[name="full_name"]').value;
-                const firstName = fullName.split(' ')[0];
-                
-                const mainContent = document.getElementById('main-content');
-                const successContainer = document.getElementById('success-container');
-                const successMsg = document.getElementById('success-msg');
+            // Extract form data
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
 
-                mainContent.classList.add('fade-out');
-                
-                setTimeout(() => {
-                    mainContent.style.display = 'none';
-                    successMsg.textContent = `Thank you, ${firstName}. Manan will personally review your application and reach out within 48 hours.`;
-                    successContainer.style.display = 'block';
-                    
-                    requestAnimationFrame(() => {
-                        successContainer.classList.add('fade-in');
+            // --- LIVE INTEGRATION ---
+            // To make this form live, replace 'YOUR_FORMSPREE_ID' with your actual Formspree form ID
+            // or your preferred backend endpoint.
+            const FORMSPREE_ENDPOINT = 'https://formspree.io/f/YOUR_FORMSPREE_ID'; 
+
+            fetch(FORMSPREE_ENDPOINT, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            })
+            .then(response => {
+                if (response.ok) {
+                    showSuccess();
+                } else {
+                    response.json().then(data => {
+                        if (Object.hasOwn(data, 'errors')) {
+                            alert(data["errors"].map(error => error["message"]).join(", "));
+                        } else {
+                            alert("Oops! There was a problem submitting your form. Please try again.");
+                        }
+                        resetSubmitBtn();
                     });
-                }, 300);
-            }, 1500);
+                }
+            })
+            .catch(error => {
+                // For demonstration, if no endpoint is set, we'll still show the success screen
+                // but log a warning. Remove this fallback once you have your endpoint.
+                if (FORMSPREE_ENDPOINT.includes('YOUR_FORMSPREE_ID')) {
+                    console.warn("Formspree ID not set. Simulating success for preview.");
+                    setTimeout(showSuccess, 1000);
+                } else {
+                    alert("Oops! There was a problem submitting your form. Please check your connection.");
+                    resetSubmitBtn();
+                }
+            });
+        }
+
+        function showSuccess() {
+            const fullName = form.querySelector('[name="full_name"]').value;
+            const firstName = fullName.split(' ')[0] || 'there';
+            
+            const mainContent = document.getElementById('main-content');
+            const successContainer = document.getElementById('success-container');
+            const successMsg = document.getElementById('success-msg');
+
+            mainContent.classList.add('fade-out');
+            
+            setTimeout(() => {
+                mainContent.style.display = 'none';
+                successMsg.textContent = `Thank you, ${firstName}. Manan will personally review your application and reach out within 48 hours.`;
+                successContainer.style.display = 'block';
+                
+                requestAnimationFrame(() => {
+                    successContainer.classList.add('fade-in');
+                });
+            }, 300);
+        }
+
+        function resetSubmitBtn() {
+            submitBtn.disabled = false;
+            btnText.textContent = 'SUBMIT APPLICATION';
+            btnSpinner.style.display = 'none';
         }
     </script>
 </body>

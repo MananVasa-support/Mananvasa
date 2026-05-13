@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for Cohort | MANAN VASA</title>
+    <meta name="description" content="Apply for the exclusive Business Transformation Cohort with Manan Vasa. Direct engagement for high-growth businesses.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-page: #0A0A0A;
+            --bg-form: rgba(17, 17, 17, 0.75); /* Glassy background */
+            --accent: #CC0000;
+            --accent-hover: #AA0000;
+            --border: rgba(255, 255, 255, 0.08); /* Softer border for glass */
+            --text-headline: #FFFFFF;
+            --text-body: #A0A0A0;
+            --text-label: #707070;
+            --text-placeholder: #404040;
+            --input-bg: rgba(10, 10, 10, 0.8);
+            --input-border: rgba(255, 255, 255, 0.1);
+            --error: #CC0000;
+            --success-bg: #1A6B1A;
+            --max-width: 760px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            border-radius: 0 !important;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-body);
+            font-family: 'DM Sans', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, .brand-logo {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* --- Background Animations --- */
+        .bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 50%, #150000 0%, #0A0A0A 100%);
+        }
+
+        .glow {
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(204, 0, 0, 0.1) 0%, transparent 70%);
+            filter: blur(100px);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .glow-1 { top: -20%; left: -20%; }
+        .glow-2 { bottom: -20%; right: -20%; }
+
+        .ray-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .abstract-line {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), var(--accent), transparent);
+            filter: blur(0px);
+            opacity: 0;
+            animation: driftLine linear infinite;
+            box-shadow: 0 0 10px rgba(204, 0, 0, 0.5);
+        }
+
+        @keyframes driftLine {
+            0% {
+                transform: translateX(-100%) rotate(-15deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.4;
+            }
+            80% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateX(200%) translateY(30vh) rotate(-15deg);
+                opacity: 0;
+            }
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 0 32px;
+        }
+
+        .nav-content {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            font-size: 26px;
+            font-weight: 700;
+            color: #FFFFFF;
+            text-decoration: none;
+            letter-spacing: 0.02em;
+        }
+
+        .back-link {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            font-size: 12px;
+            color: var(--text-body);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-link:hover {
+            color: var(--accent);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding: 180px 32px 48px;
+            text-align: center;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(24px);
+            animation: heroEntry 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+        }
+
+        @keyframes heroEntry {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-overline {
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 16px;
+        }
+
+        .hero-line {
+            width: 48px;
+            height: 1px;
+            background: var(--accent);
+            margin: 0 auto 32px;
+            box-shadow: 0 0 15px var(--accent);
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 700;
+            color: #FFFFFF;
+            line-height: 1.1;
+            letter-spacing: -0.01em;
+            max-width: 600px;
+            margin: 0 auto 24px;
+            text-shadow: 0 0 30px rgba(204, 0, 0, 0.2);
+        }
+
+        .hero-subtext {
+            font-weight: 300;
+            font-size: 16px;
+            color: #A0A0A0;
+            line-height: 1.8;
+            margin-bottom: 0;
+        }
+
+        /* --- Form Container --- */
+        .form-section-container {
+            max-width: var(--max-width);
+            margin: 64px auto 48px;
+            padding: 0 32px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: formEntry 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
+        }
+
+        @keyframes formEntry {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #application-form {
+            background: var(--bg-form);
+            backdrop-filter: blur(30px);
+            border: 1px solid var(--border);
+            border-top: 2px solid var(--accent);
+            padding: 56px;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6), 0 0 30px rgba(204, 0, 0, 0.08);
+        }
+
+        .form-group-section {
+            margin-bottom: 56px;
+        }
+
+        .form-group-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .section-label::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.4s ease;
+            box-shadow: 0 0 8px var(--accent);
+        }
+
+        .section-label.active::after {
+            width: 100%;
+        }
+
+        .section-divider {
+            height: 1px;
+            background: var(--border);
+            margin-bottom: 32px;
+        }
+
+        /* --- Fields --- */
+        .field-wrapper {
+            margin-bottom: 24px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .field-wrapper:last-child {
+            margin-bottom: 0;
+        }
+
+        label {
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--text-label);
+            margin-bottom: 10px;
+            transition: color 0.2s ease;
+        }
+
+        .required-star {
+            color: var(--accent);
+            margin-left: 2px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select,
+        textarea {
+            background: rgba(10, 10, 10, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #FFFFFF;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 300;
+            font-size: 15px;
+            padding: 14px 16px;
+            width: 100%;
+            outline: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(204, 0, 0, 0.2), 0 0 20px rgba(204, 0, 0, 0.15);
+            background: rgba(204, 0, 0, 0.05);
+        }
+
+        input:focus + label, 
+        .field-wrapper:focus-within label {
+            color: var(--accent);
+            text-shadow: 0 0 8px rgba(204, 0, 0, 0.4);
+        }
+
+        ::placeholder {
+            color: var(--text-placeholder);
+        }
+
+        /* --- Phone Layout --- */
+        .phone-input-group {
+            display: flex;
+            gap: 0;
+        }
+
+        .country-code {
+            width: 90px;
+            border-right: none !important;
+        }
+
+        /* --- Dropdown Styling --- */
+        .select-wrapper {
+            position: relative;
+        }
+
+        select {
+            appearance: none;
+            cursor: pointer;
+        }
+
+        .select-wrapper::after {
+            content: '▼';
+            font-size: 10px;
+            color: var(--accent);
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        option {
+            background: #111111;
+            color: #FFFFFF;
+        }
+
+        /* --- Textarea --- */
+        textarea {
+            resize: none;
+        }
+
+        .char-counter {
+            text-align: right;
+            font-size: 12px;
+            color: var(--text-placeholder);
+            margin-top: 8px;
+        }
+
+        /* --- Radio Pill Toggles --- */
+        .radio-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        .radio-item {
+            flex: 1;
+        }
+
+        .radio-item input {
+            display: none;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 52px;
+            border: 1px solid var(--input-border);
+            background: rgba(10, 10, 10, 0.6);
+            color: var(--text-body);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 0;
+        }
+
+        .radio-item input:checked + .radio-label {
+            background: var(--accent);
+            color: #FFFFFF;
+            border-color: var(--accent);
+            box-shadow: 0 0 20px rgba(204, 0, 0, 0.3);
+        }
+
+        /* --- Commitment Section --- */
+        .commitment-section {
+            background: rgba(13, 13, 13, 0.4);
+            border: 1px solid var(--border);
+            padding: 32px;
+            margin-top: 32px;
+            backdrop-filter: blur(10px);
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            cursor: pointer;
+        }
+
+        .checkbox-item input {
+            display: none;
+        }
+
+        .custom-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--input-border);
+            background: rgba(10, 10, 10, 0.6);
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+            margin-top: 2px;
+        }
+
+        .custom-checkbox::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--accent);
+            transform: translateX(-100%);
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .checkbox-item input:checked + .custom-checkbox::before {
+            transform: translateX(0);
+        }
+
+        .custom-checkbox::after {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 2px;
+            width: 5px;
+            height: 10px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg) scale(0);
+            transition: transform 0.2s ease 0.15s;
+            z-index: 1;
+        }
+
+        .checkbox-item input:checked + .custom-checkbox::after {
+            transform: rotate(45deg) scale(1);
+        }
+
+        .checkbox-text {
+            font-weight: 300;
+            font-size: 14px;
+            color: var(--text-body);
+            line-height: 1.7;
+        }
+
+        /* --- Submit Button Block --- */
+        .submit-block {
+            max-width: var(--max-width);
+            margin: 48px auto 64px;
+            padding: 0 32px;
+            text-align: center;
+        }
+
+        #submit-btn {
+            width: 100%;
+            height: 60px;
+            background: var(--accent);
+            color: #FFFFFF;
+            border: none;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 15px 40px rgba(204, 0, 0, 0.3);
+        }
+
+        #submit-btn:hover:not(:disabled) {
+            background: var(--accent-hover);
+            box-shadow: 0 20px 50px rgba(204, 0, 0, 0.4);
+            transform: translateY(-3px);
+        }
+
+        #submit-btn:disabled {
+            background: #2A2A2A;
+            color: #505050;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .btn-spinner {
+            display: none;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top: 2px solid #FFFFFF;
+            border-radius: 50% !important;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .disclaimer {
+            font-weight: 300;
+            font-size: 12px;
+            color: #505050;
+            line-height: 1.7;
+            margin-top: 16px;
+        }
+
+        /* --- Success Block --- */
+        #success-container {
+            display: none;
+            max-width: var(--max-width);
+            margin: 100px auto;
+            padding: 0 32px;
+            text-align: center;
+        }
+
+        .success-card {
+            background: var(--bg-form);
+            backdrop-filter: blur(30px);
+            border: 1px solid var(--border);
+            border-top: 2px solid var(--accent);
+            padding: 64px 32px;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+        }
+
+        .success-icon {
+            width: 48px;
+            height: 48px;
+            border: 1px solid var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 32px;
+            box-shadow: 0 0 20px rgba(204, 0, 0, 0.3);
+        }
+
+        .success-icon svg {
+            width: 24px;
+            height: 24px;
+            color: var(--accent);
+            stroke-dasharray: 100;
+            stroke-dashoffset: 100;
+            animation: drawCheck 0.6s ease forwards 0.4s;
+        }
+
+        @keyframes drawCheck {
+            to { stroke-dashoffset: 0; }
+        }
+
+        .success-card h2 {
+            font-size: 42px;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 16px;
+        }
+
+        .success-card p {
+            font-weight: 300;
+            font-size: 16px;
+            color: var(--text-body);
+            line-height: 1.8;
+            margin-bottom: 32px;
+        }
+
+        .return-btn {
+            display: inline-block;
+            padding: 16px 32px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-body);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            transition: all 0.3s ease;
+        }
+
+        .return-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(204, 0, 0, 0.08);
+            transform: translateY(-2px);
+        }
+
+        /* --- Footer --- */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 40px 32px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer-text {
+            font-size: 11px;
+            color: #404040;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+        }
+
+        /* --- Transitions --- */
+        .fade-out {
+            opacity: 0;
+            transform: translateY(-16px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .fade-in {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        @media (max-width: 760px) {
+            .hero h1 { font-size: 36px; }
+            #application-form { padding: 28px; }
+            .radio-group { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Elements -->
+    <div class="bg-container">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+        <div class="ray-container" id="ray-container">
+            <!-- Rays will be injected by JS -->
+        </div>
+    </div>
+
+    <nav>
+        <div class="nav-content">
+            <a href="/" class="brand-logo">MANAN VASA</a>
+            <a href="/" class="back-link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="arcs"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                BACK TO SITE
+            </a>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <section class="hero">
+            <span class="hero-overline">COHORT APPLICATION</span>
+            <div class="hero-line"></div>
+            <h1>Apply for the Transformation Cohort</h1>
+            <p class="hero-subtext">
+                This is not a course. This is a direct engagement with Manan Vasa. 
+                Seats are limited to 12 businesses per cohort. Every application is reviewed personally.
+            </p>
+        </section>
+
+        <section class="form-section-container">
+            <form id="application-form">
+                <!-- SECTION A -->
+                <div class="form-group-section" data-section="A">
+                    <span class="section-label">SECTION A — YOUR IDENTITY</span>
+                    <div class="section-divider"></div>
+                    
+                    <div class="field-wrapper" data-required>
+                        <label>Full Name<span class="required-star">*</span></label>
+                        <input type="text" name="full_name" placeholder="e.g. Rajesh Mehta">
+                        <span class="error-message">This field is required</span>
+                    </div>
+
+                    <div class="field-wrapper" data-required>
+                        <label>Mobile Number<span class="required-star">*</span></label>
+                        <div class="phone-input-group">
+                            <select class="country-code" name="country_code">
+                                <option value="+91">+91</option>
+                                <option value="+1">+1</option>
+                                <option value="+44">+44</option>
+                                <option value="+971">+971</option>
+                            </select>
+                            <input type="tel" name="phone" placeholder="98XXXXXXXX">
+                        </div>
+                        <span class="error-message">Please enter a valid 10-digit number</span>
+                    </div>
+
+                    <div class="field-wrapper" data-required>
+                        <label>Email Address<span class="required-star">*</span></label>
+                        <input type="email" name="email" placeholder="you@company.com">
+                        <span class="error-message">Please enter a valid email address</span>
+                    </div>
+
+                    <div class="field-wrapper" data-required>
+                        <label>City of Operations<span class="required-star">*</span></label>
+                        <input type="text" name="city" placeholder="e.g. Mumbai">
+                        <span class="error-message">This field is required</span>
+                    </div>
+                </div>
+
+                <!-- SECTION B -->
+                <div class="form-group-section" data-section="B">
+                    <span class="section-label">SECTION B — YOUR BUSINESS</span>
+                    <div class="section-divider"></div>
+
+                    <div class="field-wrapper" data-required>
+                        <label>Company / Business Name<span class="required-star">*</span></label>
+                        <input type="text" name="company" placeholder="Registered or trading name">
+                        <span class="error-message">This field is required</span>
+                    </div>
+
+                    <div class="field-wrapper" data-required>
+                        <label>Industry / Sector<span class="required-star">*</span></label>
+                        <div class="select-wrapper">
+                            <select name="industry">
+                                <option value="">-- Select your industry --</option>
+                                <option>Manufacturing</option>
+                                <option>Retail & E-Commerce</option>
+                                <option>Jewellery & Exports</option>
+                                <option>Chemical & Trading</option>
+                                <option>Logistics & Supply Chain</option>
+                                <option>Industrial & Engineering</option>
+                                <option>Real Estate & Construction</option>
+                                <option>Food & Agriculture</option>
+                                <option>Healthcare & Pharma</option>
+                                <option>Financial Services</option>
+                                <option>Technology & SaaS</option>
+                                <option>Other (please specify below)</option>
+                            </select>
+                        </div>
+                        <span class="error-message">Please select an industry</span>
+                    </div>
+
+                    <div class="field-wrapper" data-required>
+                        <label>Current Annual Revenue (Approx.)<span class="required-star">*</span></label>
+                        <div class="select-wrapper">
+                            <select name="revenue">
+                                <option value="">-- Select revenue range --</option>
+                                <option>Below ₹1 Cr</option>
+                                <option>₹1 Cr – ₹10 Cr</option>
+                                <option>₹10 Cr – ₹50 Cr</option>
+                                <option>₹50 Cr – ₹200 Cr</option>
+                                <option>₹200 Cr – ₹500 Cr</option>
+                                <option>Above ₹500 Cr</option>
+                                <option>Prefer not to say</option>
+                            </select>
+                        </div>
+                        <span class="error-message">Please select a revenue range</span>
+                    </div>
+
+                    <div class="field-wrapper" data-required>
+                        <label>Number of Years in Business<span class="required-star">*</span></label>
+                        <div class="select-wrapper">
+                            <select name="years">
+                                <option value="">-- Select --</option>
+                                <option>Less than 1 year</option>
+                                <option>1–3 years</option>
+                                <option>3–7 years</option>
+                                <option>7–15 years</option>
+                                <option>15+ years</option>
+                            </select>
+                        </div>
+                        <span class="error-message">Please select years in business</span>
+                    </div>
+
+                    <div class="field-wrapper" data-required>
+                        <label>Team Size<span class="required-star">*</span></label>
+                        <div class="select-wrapper">
+                            <select name="team_size">
+                                <option value="">-- Select --</option>
+                                <option>Solo</option>
+                                <option>2–10</option>
+                                <option>11–50</option>
+                                <option>51–200</option>
+                                <option>200+</option>
+                            </select>
+                        </div>
+                        <span class="error-message">Please select team size</span>
+                    </div>
+                </div>
+
+                <!-- SECTION C -->
+                <div class="form-group-section" data-section="C">
+                    <span class="section-label">SECTION C — YOUR SITUATION</span>
+                    <div class="section-divider"></div>
+
+                    <div class="field-wrapper" data-required>
+                        <label>What is the single biggest problem your business is facing right now?<span class="required-star">*</span></label>
+                        <textarea name="problem" id="problem-textarea" rows="5" maxlength="1000" placeholder="Describe your core challenge. Be specific — this is what Manan reviews first."></textarea>
+                        <div class="char-counter" id="char-counter">0 / 1000</div>
+                        <span class="error-message">This field is required</span>
+                    </div>
+
+                    <div class="field-wrapper" data-required>
+                        <label>What outcome are you hoping to achieve in the next 12 months?<span class="required-star">*</span></label>
+                        <textarea name="outcome" rows="4" placeholder="Revenue target, operational goal, exit plan — be specific."></textarea>
+                        <span class="error-message">This field is required</span>
+                    </div>
+
+                    <div class="field-wrapper">
+                        <label>Have you worked with a business consultant before?</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" name="consultant" id="consultant-yes" value="Yes">
+                                <label for="consultant-yes" class="radio-label">Yes</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="consultant" id="consultant-no" value="No" checked>
+                                <label for="consultant-no" class="radio-label">No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="field-wrapper" data-required>
+                        <label>How did you hear about Manan Vasa?<span class="required-star">*</span></label>
+                        <div class="select-wrapper">
+                            <select name="source">
+                                <option value="">-- Select --</option>
+                                <option>LinkedIn</option>
+                                <option>Referral from a founder</option>
+                                <option>Speaking event / Podcast</option>
+                                <option>Google Search</option>
+                                <option>Instagram / YouTube</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <span class="error-message">Please select an option</span>
+                    </div>
+                </div>
+
+                <!-- SECTION D -->
+                <div class="form-group-section" data-section="D">
+                    <div class="commitment-section">
+                        <span class="section-label">BEFORE YOU SUBMIT</span>
+                        <div class="section-divider" style="margin-top: 12px;"></div>
+                        
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" class="commitment-check">
+                                <span class="custom-checkbox"></span>
+                                <span class="checkbox-text">I understand this is not a course or a workshop — it is a direct working engagement.</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" class="commitment-check">
+                                <span class="custom-checkbox"></span>
+                                <span class="checkbox-text">I am the decision-maker for my business and can implement changes independently.</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" class="commitment-check">
+                                <span class="custom-checkbox"></span>
+                                <span class="checkbox-text">I am ready to share real financial data with Manan for accurate diagnosis.</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" class="commitment-check">
+                                <span class="custom-checkbox"></span>
+                                <span class="checkbox-text">I understand that Manan personally reviews every application and will contact me directly.</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <section class="submit-block">
+            <button type="button" id="submit-btn" disabled>
+                <span class="btn-spinner"></span>
+                <span class="btn-text">SUBMIT APPLICATION</span>
+            </button>
+            <p class="disclaimer">
+                Your information is confidential and will never be shared. <br>
+                Manan personally reviews every submission within 48 hours.
+            </p>
+        </section>
+    </main>
+
+    <div id="success-container">
+        <div class="success-card">
+            <div class="success-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" stroke-linejoin="arcs">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+            </div>
+            <h2>Application Received.</h2>
+            <p id="success-msg">Thank you. Manan will personally review your application and reach out within 48 hours.</p>
+            <a href="/" class="return-btn">← RETURN TO SITE</a>
+        </div>
+    </div>
+
+    <footer>
+        <p class="footer-text">© 2024 MANAN VASA. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <script>
+        // --- Abstract Line Injection ---
+        const rayContainer = document.getElementById('ray-container');
+        const lineCount = 12;
+        
+        function createLine() {
+            const line = document.createElement('div');
+            line.className = 'abstract-line';
+            
+            const width = Math.random() * 600 + 300;
+            const top = Math.random() * 100;
+            const duration = Math.random() * 15 + 15; 
+            const delay = Math.random() * -30;
+            
+            line.style.width = `${width}px`;
+            line.style.top = `${top}%`;
+            line.style.animationDuration = `${duration}s`;
+            line.style.animationDelay = `${delay}s`;
+            
+            rayContainer.appendChild(line);
+        }
+
+        for (let i = 0; i < lineCount; i++) {
+            createLine();
+        }
+
+        // --- Character Counter ---
+        const problemTextarea = document.getElementById('problem-textarea');
+        const charCounter = document.getElementById('char-counter');
+
+        problemTextarea.addEventListener('input', () => {
+            const length = problemTextarea.value.length;
+            charCounter.textContent = `${length} / 1000`;
+        });
+
+        // --- Commitment Checkboxes Logic ---
+        const checkboxes = document.querySelectorAll('.commitment-check');
+        const submitBtn = document.getElementById('submit-btn');
+
+        checkboxes.forEach(cb => {
+            cb.addEventListener('change', () => {
+                const allChecked = Array.from(checkboxes).every(c => c.checked);
+                submitBtn.disabled = !allChecked;
+            });
+        });
+
+        // --- Section Underline Animation (Intersection Observer) ---
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.querySelector('.section-label').classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.form-group-section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // --- Form Validation & Submission ---
+        const form = document.getElementById('application-form');
+        const btnText = submitBtn.querySelector('.btn-text');
+        const btnSpinner = submitBtn.querySelector('.btn-spinner');
+
+        submitBtn.addEventListener('click', () => {
+            if (validateForm()) {
+                submitForm();
+            }
+        });
+
+        function validateForm() {
+            let isValid = true;
+            const requiredFields = form.querySelectorAll('[data-required]');
+
+            requiredFields.forEach(wrapper => {
+                const input = wrapper.querySelector('input, select, textarea');
+                const errorMsg = wrapper.querySelector('.error-message');
+                let fieldValid = true;
+
+                if (!input.value.trim()) {
+                    fieldValid = false;
+                    errorMsg.textContent = "This field is required";
+                } else if (input.type === 'email' && !validateEmail(input.value)) {
+                    fieldValid = false;
+                    errorMsg.textContent = "Please enter a valid email address";
+                } else if (input.type === 'tel' && !validatePhone(input.value)) {
+                    fieldValid = false;
+                    errorMsg.textContent = "Please enter a valid 10-digit number";
+                }
+
+                if (!fieldValid) {
+                    wrapper.classList.add('has-error');
+                    errorMsg.style.display = 'block';
+                    isValid = false;
+                } else {
+                    wrapper.classList.remove('has-error');
+                    errorMsg.style.display = 'none';
+                }
+            });
+
+            if (!isValid) {
+                const firstError = form.querySelector('.has-error');
+                if (firstError) {
+                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+
+            return isValid;
+        }
+
+        function validateEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        function validatePhone(phone) {
+            return /^\d{10}$/.test(phone.replace(/\s/g, ''));
+        }
+
+        function submitForm() {
+            submitBtn.disabled = true;
+            btnText.textContent = 'SUBMITTING...';
+            btnSpinner.style.display = 'block';
+
+            setTimeout(() => {
+                const fullName = form.querySelector('[name="full_name"]').value;
+                const firstName = fullName.split(' ')[0];
+                
+                const mainContent = document.getElementById('main-content');
+                const successContainer = document.getElementById('success-container');
+                const successMsg = document.getElementById('success-msg');
+
+                mainContent.classList.add('fade-out');
+                
+                setTimeout(() => {
+                    mainContent.style.display = 'none';
+                    successMsg.textContent = `Thank you, ${firstName}. Manan will personally review your application and reach out within 48 hours.`;
+                    successContainer.style.display = 'block';
+                    
+                    requestAnimationFrame(() => {
+                        successContainer.classList.add('fade-in');
+                    });
+                }, 300);
+            }, 1500);
+        }
+    </script>
+</body>
+</html>

@@ -34,20 +34,22 @@ export default function FinalCTASection() {
         </p>
 
         <div className="flex justify-center gap-4 mt-8 flex-wrap">
-          <motion.button
+          <motion.a
+            href="/apply.html"
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            className="bg-white text-[#CC0000] font-medium text-[14px] tracking-widest px-10 py-4 rounded-none hover:bg-[#F7F4EF] transition-colors uppercase"
+            className="bg-white text-[#CC0000] font-medium text-[14px] tracking-widest px-10 py-4 rounded-none hover:bg-[#F7F4EF] transition-colors uppercase no-underline inline-block"
           >
             Apply for BSS Cohort →
-          </motion.button>
-          <motion.button
+          </motion.a>
+          <motion.a
+            href="/apply.html"
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            className="bg-transparent border border-white/50 text-white text-[14px] px-10 py-4 rounded-none hover:bg-white/10 transition-colors"
+            className="bg-transparent border border-white/50 text-white text-[14px] px-10 py-4 rounded-none hover:bg-white/10 transition-colors no-underline inline-block"
           >
             Book Free Orientation First →
-          </motion.button>
+          </motion.a>
         </div>
 
         <p className="font-light text-[12px] text-white/40 mt-6 tracking-widest uppercase">

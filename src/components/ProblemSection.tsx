@@ -82,9 +82,9 @@ export default function ProblemSection() {
             YES to 4 or more? BSS was built for exactly where you are.
           </p>
           
-          <button className="bg-[#CC0000] text-white font-medium text-[14px] tracking-widest px-8 py-4 rounded-none hover:bg-[#AA0000] transition-colors mt-8 uppercase">
+          <a href="/apply.html" className="bg-[#CC0000] text-white font-medium text-[14px] tracking-widest px-8 py-4 rounded-none hover:bg-[#AA0000] transition-colors mt-8 uppercase no-underline">
             Apply for Your Cohort Conversation →
-          </button>
+          </a>
         </motion.div>
       </div>
     </section>

@@ -64,9 +64,9 @@ export default function ProgrammesSection() {
             
             <div className="mt-6">
               <p className="font-light text-[13px] text-[#999] mb-4">Free orientation available</p>
-              <button className="w-full border border-[#0A0A0A]/20 text-[#0A0A0A] font-medium text-[13px] px-6 py-3 rounded-none hover:border-[#CC0000] hover:text-[#CC0000] transition-colors">
+              <a href="/apply.html" className="w-full border border-[#0A0A0A]/20 text-[#0A0A0A] block text-center font-medium text-[13px] px-6 py-3 rounded-none hover:border-[#CC0000] hover:text-[#CC0000] transition-colors no-underline">
                 Book Free Orientation →
-              </button>
+              </a>
             </div>
           </motion.div>
 
@@ -118,9 +118,12 @@ export default function ProgrammesSection() {
             <div className="mt-8">
               <div className="font-poppins font-bold text-[28px] text-white">₹3,00,000 + GST</div>
               <div className="font-poppins font-bold text-[12px] text-[#CC0000] mt-1">Increasing to ₹5,00,000 from April 2026</div>
-              <button className="w-full bg-[#CC0000] text-white font-medium text-[14px] py-4 rounded-none hover:bg-[#AA0000] transition-colors mt-6 uppercase tracking-wider">
+              <a 
+                href="/apply.html"
+                className="w-full bg-[#CC0000] text-white block text-center font-medium text-[14px] py-4 rounded-none hover:bg-[#AA0000] transition-colors mt-6 uppercase tracking-wider no-underline"
+              >
                 Apply for Cohort Conversation →
-              </button>
+              </a>
             </div>
           </motion.div>
 

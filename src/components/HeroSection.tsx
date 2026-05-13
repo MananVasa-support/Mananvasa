@@ -128,12 +128,12 @@ export default function HeroSection() {
           className="animate-blur-fade-up flex flex-col sm:flex-row flex-wrap justify-center gap-3 w-full sm:w-auto mb-12"
           style={{ animationDelay: '650ms' }}
         >
-          <button className="bg-white text-black rounded-full font-medium text-sm px-7 py-3 hover:bg-gray-100 transition-colors cursor-pointer w-full sm:w-auto">
+          <a href="/apply.html" className="bg-white text-black rounded-full font-medium text-sm px-7 py-3 hover:bg-gray-100 transition-colors cursor-pointer w-full sm:w-auto flex items-center justify-center">
             Apply for BSS Cohort →
-          </button>
-          <button className="liquid-glass rounded-full text-white text-sm font-light px-7 py-3 cursor-pointer w-full sm:w-auto">
+          </a>
+          <a href="/apply.html" className="liquid-glass rounded-full text-white text-sm font-light px-7 py-3 cursor-pointer w-full sm:w-auto flex items-center justify-center">
             Book Free Orientation
-          </button>
+          </a>
         </div>
 
         {/* ── BOTTOM TRUST LINE ── */}

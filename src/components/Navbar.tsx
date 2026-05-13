@@ -54,12 +54,13 @@ export default function Navbar() {
 
         {/* RIGHT — Desktop CTA + phone (hidden below lg) */}
         <div className="hidden lg:flex items-center gap-4">
-          <button
-            className="animate-blur-fade-up liquid-glass rounded-full px-5 py-2 text-sm font-medium text-white cursor-pointer"
+          <a
+            href="/apply.html"
+            className="animate-blur-fade-up liquid-glass rounded-full px-5 py-2 text-sm font-medium text-white cursor-pointer no-underline"
             style={{ animationDelay: '300ms' }}
           >
             Apply for Cohort
-          </button>
+          </a>
 
           <div className="w-px h-5 bg-white/20" />
 
@@ -119,9 +120,12 @@ export default function Navbar() {
           ))}
 
           <div className="border-t border-white/10 mt-2 pt-3 pb-1">
-            <button className="liquid-glass rounded-full w-full text-center py-3 text-white text-sm font-medium cursor-pointer">
+            <a 
+              href="/apply.html"
+              className="liquid-glass rounded-full w-full block text-center py-3 text-white text-sm font-medium cursor-pointer no-underline"
+            >
               Apply for Cohort
-            </button>
+            </a>
           </div>
         </div>
       </div>
